@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>موعِد · نظام حجوزات صالونك الخاص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  .hero { padding: 64px 0 36px; position: relative; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding: 26px 0; }
+  .topbar .by { font-size: 12.5px; letter-spacing:2px; color: var(--ink-faint); font-weight:700; }
+  .topbar .by b { color: var(--plum); letter-spacing:1px; }
+
+  .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items:center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); line-height:1.05; margin: 18px 0 0; color: var(--plum-ink); }
+  .hero h1 .ko { color: var(--gold); }
+  .hero .lead { font-size: 19px; color: var(--ink-soft); max-width: 30ch; margin: 20px 0 0; line-height:1.7; }
+  .hero .cta-row { display:flex; gap:14px; flex-wrap:wrap; margin-top: 30px; }
+  .hero .micro { margin-top:20px; font-size:13px; color:var(--ink-faint); display:flex; gap:18px; flex-wrap:wrap; }
+  .hero .micro span { display:inline-flex; align-items:center; gap:7px; }
+  .hero .micro b { color: var(--sage); }
+
+  /* phone-ish preview */
+  .glass {
+    position: relative; border-radius: var(--r-xl);
+    background: linear-gradient(160deg, var(--plum), var(--plum-ink));
+    padding: 30px; color:#F4E4D6; box-shadow: var(--sh-lg);
+    overflow:hidden;
+  }
+  .glass::after { content:""; position:absolute; inset:0; background:
+    radial-gradient(420px 220px at 80% 0%, rgba(201,158,92,.30), transparent 60%); }
+  .glass .label { position:relative; z-index:1; font-size:12px; letter-spacing:2px; color: var(--gold-soft); font-weight:800; }
+  .glass .mini { position:relative; z-index:1; margin-top:16px; display:grid; gap:10px; }
+  .mini-row { display:flex; align-items:center; gap:12px; background: rgba(255,253,246,.07); border:1px solid rgba(231,211,171,.16); border-radius:14px; padding:12px 14px; }
+  .mini-row .t { font-family:var(--display); font-weight:700; color:var(--gold-soft); font-size:15px; min-width:58px; }
+  .mini-row .n { font-weight:700; font-size:14.5px; }
+  .mini-row .s { font-size:12px; color: #E7CFC0; opacity:.8; }
+  .mini-row .av { width:34px; height:34px; font-size:14px; }
+
+  /* contrast / sell strip */
+  .vs { margin-top: 28px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .vs .col { border-radius: var(--r); padding:18px 18px; }
+  .vs .them { background: var(--surface-2); border:1px dashed var(--line); }
+  .vs .us { background: linear-gradient(160deg,#fff,#FBF4E8); border:1px solid var(--gold-soft); box-shadow: var(--sh-sm); }
+  .vs h4 { font-size:13px; letter-spacing:1px; margin-bottom:10px; }
+  .vs .them h4 { color: var(--ink-faint); }
+  .vs .us h4 { color: var(--gold); }
+  .vs li { list-style:none; font-size:13.5px; padding:5px 0 5px 0; display:flex; gap:8px; align-items:flex-start; }
+  .vs ul { margin:0; padding:0; }
+  .vs .them li { color: var(--ink-soft); }
+  .vs .them li::before { content:"✕"; color:#bda; color:var(--ink-faint); font-weight:800; }
+  .vs .us li::before { content:"✓"; color: var(--sage); font-weight:800; }
+
+  /* features */
+  .feat { padding: 30px 0 70px; }
+  .feat-head { text-align:center; max-width: 56ch; margin: 10px auto 36px; }
+  .feat-head h2 { font-size: clamp(28px,4vw,40px); color:var(--plum-ink); }
+  .feat-head p { color:var(--ink-soft); font-size:16px; margin-top:12px; }
+  .cards3 { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+  .fcard { padding:26px 24px; border-radius:var(--r-lg); background:var(--surface); border:1px solid var(--line-soft); box-shadow:var(--sh-sm); }
+  .fcard .ic { width:48px;height:48px;border-radius:14px; display:grid;place-items:center; color:var(--plum);
+    background: linear-gradient(150deg,#fff,var(--surface-2)); box-shadow: inset 0 0 0 1px var(--gold-soft); margin-bottom:16px; }
+  .fcard h3 { font-size:20px; color:var(--ink); }
+  .fcard p { color:var(--ink-soft); font-size:14.5px; margin-top:8px; line-height:1.7; }
+
+  .open-cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top: 8px; }
+  .open { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:24px 26px; border-radius:var(--r-lg);
+          background:var(--surface); border:1px solid var(--line-soft); box-shadow:var(--sh-sm); transition:transform .2s, box-shadow .2s, border-color .2s; }
+  .open:hover { transform: translateY(-3px); box-shadow:var(--sh); border-color: var(--gold-soft); }
+  .open .meta .k { font-size:12px; letter-spacing:1px; color:var(--gold); font-weight:800; }
+  .open .meta h3 { font-size:22px; margin-top:4px; color:var(--plum-ink); }
+  .open .meta p { font-size:13.5px; color:var(--ink-soft); margin-top:4px; }
+  .open .arrow { width:46px;height:46px;border-radius:50%; display:grid;place-items:center; background:var(--plum); color:var(--gold-soft); flex:0 0 auto; transition:transform .2s; }
+  .open:hover .arrow { transform: translateX(-6px); }
+
+  footer { text-align:center; padding: 24px 0 50px; color:var(--ink-faint); font-size:13px; }
+  footer b { color: var(--plum); }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; gap:30px; }
+    .cards3{ grid-template-columns:1fr; }
+    .open-cards{ grid-template-columns:1fr; }
+    .vs{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 480px){
+    .hero{ padding:36px 0 24px; }
+    .topbar{ padding:18px 0; }
+    .glass{ padding:22px; border-radius:var(--r-lg); }
+    .hero .lead{ font-size:17px; }
+    .hero .cta-row{ gap:10px; }
+    .hero .cta-row .btn{ flex:1 1 auto; }
+    .feat{ padding:20px 0 50px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar fade-up">
+      <div class="brand">
+        <span class="mark">م</span>
+        <span class="word">موعِد<span class="dot">.</span></span>
+      </div>
+      <div class="by">صُنع بواسطة <b>LOOM</b></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="wrap hero">
+    <div class="hero-grid">
+      <div class="fade-up" style="animation-delay:.05s">
+        <span class="eyebrow">حجوزات صالونك — باسمك أنت</span>
+        <h1>رابط حجزٍ<br>خاص <span class="ko">بكِ</span>،<br>لا سوق مزدحم.</h1>
+        <p class="lead">زبوناتك يحجزن من رابطٍ يحمل اسم صالونك، والتذكير يصلهنّ من رقمك أنتِ على الواتساب. عميلاتك يبقَين لكِ — لا أحد يعرضهنّ على منافسيكِ.</p>
+        <div class="cta-row">
+          <a class="btn gold" href="booking.html">جرّبي صفحة الحجز ←</a>
+          <a class="btn ghost" href="dashboard.html">شاهدي لوحة التحكم</a>
+        </div>
+        <div class="micro">
+          <span>✦ تجربة حيّة — كل حجز يظهر فوراً في لوحتك</span>
+        </div>
+        <div class="micro">
+          <span>تقليل الغياب حتى <b>٥٪</b></span>
+          <span>تذكير واتساب من <b>رقمك</b></span>
+          <span>تجهيز كامل <b>خلال يوم</b></span>
+        </div>
+      </div>
+
+      <div class="fade-up" style="animation-delay:.18s">
+        <div class="glass">
+          <div class="label">حجوزات اليوم · صالون نور</div>
+          <div class="mini">
+            <div class="mini-row">
+              <span class="t">١٠:٠٠</span>
+              <span class="av" style="background:hsl(286 42% 52%)">ر</span>
+              <span><span class="n">ريم خالد</span><br><span class="s">صبغة وتلوين · لينا</span></span>
+            </div>
+            <div class="mini-row">
+              <span class="t">١١:٠٠</span>
+              <span class="av" style="background:hsl(338 52% 54%)">د</span>
+              <span><span class="n">دارين سامي</span><br><span class="s">قصّ وتصفيف · نور</span></span>
+            </div>
+            <div class="mini-row">
+              <span class="t">١:٠٠</span>
+              <span class="av" style="background:hsl(200 45% 48%)">ت</span>
+              <span><span class="n">تالا عماد</span><br><span class="s">مكياج · سلمى</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- the sell: us vs marketplace -->
+        <div class="vs">
+          <div class="col them">
+            <h4>التطبيقات الجاهزة (السوق)</h4>
+            <ul>
+              <li>التذكير من اسمهم لا اسمك</li>
+              <li>صالونك بجانب منافسيك</li>
+              <li>عمولة على كل زبونة جديدة</li>
+              <li>تجهّزينه وحدك بالإنجليزي</li>
+            </ul>
+          </div>
+          <div class="col us">
+            <h4>موعِد</h4>
+            <ul>
+              <li>كل شيء باسم صالونك</li>
+              <li>عميلاتك ملكك وحدك</li>
+              <li>اشتراك ثابت بلا عمولات</li>
+              <li>نجهّزه لكِ بالعربي خلال يوم</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="wrap feat">
+    <div class="feat-head">
+      <span class="eyebrow" style="justify-content:center">كل ما يحتاجه صالونك</span>
+      <h2>أقل انشغالاً بالهاتف، وكراسٍ ممتلئة أكثر</h2>
+      <p>ثلاث أدوات بسيطة تعمل معاً — تجربةٌ حقيقية تستطيعين لمسها الآن.</p>
+    </div>
+
+    <div class="cards3">
+      <div class="fcard fade-up">
+        <div class="ic">{{cal}}</div>
+        <h3>حجزٌ ذاتي أنيق</h3>
+        <p>رابطٌ واحد في بايو الإنستغرام والواتساب — زبوناتك يخترن الخدمة والوقت بأنفسهن، دون مكالمات.</p>
+      </div>
+      <div class="fcard fade-up" style="animation-delay:.08s">
+        <div class="ic">{{wa}}</div>
+        <h3>تذكير واتساب بضغطة</h3>
+        <p>رسالة جاهزة بالعربي من رقمك أنتِ، قبل الموعد بيوم — يقلّل الغياب بنسبة ٣٨–٥٠٪.</p>
+      </div>
+      <div class="fcard fade-up" style="animation-delay:.16s">
+        <div class="ic">{{grid}}</div>
+        <h3>لوحة تحكم تراها من جوالك</h3>
+        <p>مواعيد اليوم، فريق العمل، والعميلات — كل شيء أمامك، حتى لو كنتِ خارج الصالون.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN THE TWO SURFACES -->
+  <section class="wrap" style="padding-bottom:50px">
+    <div class="feat-head" style="margin-bottom:22px">
+      <h2 style="font-size:clamp(24px,3.4vw,32px)">جرّبي التجربتين</h2>
+      <p>افتحي صفحة الحجز كأنك زبونة، ثم انتقلي للوحة التحكم لترَي الحجز قد وصل.</p>
+    </div>
+    <div class="open-cards">
+      <a class="open fade-up" href="booking.html">
+        <div class="meta">
+          <div class="k">ما تراه الزبونة</div>
+          <h3>صفحة الحجز</h3>
+          <p>اختيار الخدمة ← الخبيرة ← الموعد ← تأكيد</p>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+      <a class="open fade-up" style="animation-delay:.08s" href="dashboard.html">
+        <div class="meta">
+          <div class="k">ما تراه أنتِ</div>
+          <h3>لوحة التحكم</h3>
+          <p>مواعيد اليوم · تذكير واتساب · العميلات</p>
+        </div>
+        <span class="arrow">←</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    نموذج تجريبي · <b>موعِد</b> من إنتاج <b>LOOM</b> — حجوزات الصالونات والعيادات
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    document.body.innerHTML = document.body.innerHTML
+      .replace('{{cal}}',  M.glyph('star', 24))
+      .replace('{{wa}}',   '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>')
+      .replace('{{grid}}', '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>');
+  </script>
+</body>
+</html>

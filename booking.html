@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>احجزي موعدك · صالون نور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  .shell { max-width: 760px; margin: 0 auto; padding: 0 20px 130px; position:relative; z-index:1; }
+
+  .salonbar { display:flex; align-items:center; justify-content:space-between; padding:26px 0 18px; }
+  .salonbar .who { display:flex; align-items:center; gap:14px; }
+  .salonbar .who .mark { width:52px;height:52px;border-radius:15px; font-size:26px; }
+  .salonbar .who h1 { font-size:26px; color:var(--plum-ink); }
+  .salonbar .who p { font-size:13px; color:var(--ink-soft); margin-top:2px; }
+  .salonbar .home { font-size:13px; color:var(--ink-faint); font-weight:700; }
+
+  /* progress */
+  .steps { display:flex; align-items:center; gap:8px; margin: 8px 0 26px; }
+  .steps .st { flex:1; }
+  .steps .bar { height:5px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .steps .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold-2),var(--gold)); transition:width .4s cubic-bezier(.2,.8,.2,1); }
+  .steps .st.on .bar i, .steps .st.done .bar i { width:100%; }
+  .steps .lab { font-size:11.5px; font-weight:700; color:var(--ink-faint); margin-top:7px; text-align:center; }
+  .steps .st.on .lab { color:var(--gold); }
+  .steps .st.done .lab { color:var(--sage); }
+
+  .stepwrap { animation: fadeUp .45s cubic-bezier(.2,.8,.2,1) both; }
+  .step-title { font-size:25px; color:var(--plum-ink); margin-bottom:4px; }
+  .step-sub { color:var(--ink-soft); font-size:14.5px; margin-bottom:22px; }
+
+  /* service / staff lists */
+  .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .opt { display:flex; align-items:center; gap:14px; text-align:right; padding:16px 16px; border-radius:var(--r);
+         background:var(--surface); border:1.5px solid var(--line-soft); box-shadow:var(--sh-sm); cursor:pointer;
+         transition:transform .16s, border-color .18s, box-shadow .18s; width:100%; }
+  .opt:hover { transform:translateY(-2px); border-color:var(--gold-soft); }
+  .opt.sel { border-color:var(--gold); box-shadow: 0 0 0 3px rgba(176,130,63,.16), var(--sh-sm); background:linear-gradient(160deg,#fff,var(--surface-2)); }
+  .opt .ic { width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--plum);
+             background:linear-gradient(150deg,#fff,var(--surface-2)); box-shadow:inset 0 0 0 1px var(--gold-soft); flex:0 0 auto; }
+  .opt .body { flex:1; min-width:0; }
+  .opt .body .nm { font-weight:800; font-size:15.5px; color:var(--ink); }
+  .opt .body .mt { font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
+  .opt .price { font-family:var(--display); font-weight:700; color:var(--gold); font-size:16px; white-space:nowrap; }
+  .opt .av { width:44px;height:44px; }
+
+  /* date strip */
+  .datestrip { display:flex; gap:9px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:none; }
+  .datestrip::-webkit-scrollbar{ display:none; }
+  .day { flex:0 0 auto; width:62px; padding:12px 0; border-radius:14px; text-align:center; cursor:pointer;
+         background:var(--surface); border:1.5px solid var(--line-soft); transition:.16s; }
+  .day:hover { border-color:var(--gold-soft); }
+  .day.sel { background:var(--plum); border-color:var(--plum); color:#F4E4D6; }
+  .day .dn { font-size:11.5px; font-weight:700; opacity:.8; }
+  .day .dd { font-family:var(--display); font-size:21px; font-weight:700; margin-top:2px; }
+  .day .dm { font-size:10.5px; opacity:.7; }
+
+  .slot-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:18px; }
+  .slot { min-height:44px; display:grid; place-items:center; padding:8px 4px; border-radius:11px; text-align:center; font-weight:700; font-size:14px; cursor:pointer;
+          background:var(--surface); border:1.5px solid var(--line-soft); transition:.14s; }
+  .slot:hover:not(.off) { border-color:var(--gold-soft); transform:translateY(-1px); }
+  .slot.sel { background:var(--plum); border-color:var(--plum); color:#F4E4D6; }
+  .slot.off { opacity:.32; cursor:not-allowed; text-decoration:line-through; }
+  .slot-empty { color:var(--ink-faint); font-size:13.5px; padding:18px 0; text-align:center; }
+
+  /* details form */
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-weight:700; font-size:13.5px; margin-bottom:7px; color:var(--ink); }
+  .field input { width:100%; padding:14px 16px; border-radius:13px; border:1.5px solid var(--line); background:var(--surface);
+                 font-family:var(--body); font-size:15.5px; color:var(--ink); transition:.16s; }
+  .field input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(176,130,63,.14); }
+  .recap { background:linear-gradient(160deg,#fff,var(--surface-2)); border:1px solid var(--gold-soft); border-radius:var(--r); padding:16px 18px; margin-bottom:22px; }
+  .recap .rl { display:flex; justify-content:space-between; padding:6px 0; font-size:14px; }
+  .recap .rl span:first-child { color:var(--ink-soft); }
+  .recap .rl span:last-child { font-weight:700; }
+  .recap .total { border-top:1px dashed var(--line); margin-top:6px; padding-top:10px; }
+  .recap .total span:last-child { color:var(--gold); font-family:var(--display); font-size:18px; }
+
+  /* sticky footer nav */
+  .footnav { position:fixed; bottom:0; left:0; right:0; z-index:5;
+             background:linear-gradient(0deg, var(--bg) 70%, transparent); padding:14px 20px 20px; }
+  .footnav .inner { max-width:760px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .footnav .sum { font-size:13px; color:var(--ink-soft); }
+  .footnav .sum b { color:var(--ink); font-weight:800; }
+  .footnav .sum .pz { color:var(--gold); font-family:var(--display); font-weight:700; }
+
+  /* confirmation */
+  .confirm { text-align:center; padding:30px 0 10px; animation:fadeUp .5s both; }
+  .confirm .seal { width:88px;height:88px;border-radius:50%; margin:0 auto 18px; display:grid;place-items:center;
+                   background:linear-gradient(150deg,var(--sage),#566343); color:#fff; box-shadow:var(--sh); }
+  .confirm h2 { font-size:30px; color:var(--plum-ink); }
+  .confirm .ptag { color:var(--ink-soft); margin-top:8px; font-size:15px; }
+  .confirm .ticket { text-align:right; max-width:420px; margin:24px auto 0; }
+
+  @media (max-width:560px){ .opt-grid{ grid-template-columns:1fr; } .slot-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:430px){
+    .shell{ padding:0 16px 124px; }
+    .salonbar{ padding:20px 0 14px; }
+    .salonbar .who .mark{ width:46px;height:46px;font-size:23px; }
+    .salonbar .who h1{ font-size:22px; }
+    .step-title{ font-size:22px; }
+    .steps .lab{ font-size:10.5px; }
+    .footnav{ padding:12px 16px 16px; }
+    .footnav .inner{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="salonbar">
+      <div class="who">
+        <span class="mark" id="salonMark">ن</span>
+        <div>
+          <h1 id="salonName">صالون نور</h1>
+          <p id="salonArea">عبدون · عمّان</p>
+        </div>
+      </div>
+      <a class="home" href="index.html">موعِد ↗</a>
+    </div>
+
+    <div class="steps" id="steps"></div>
+    <div id="stage"></div>
+  </div>
+
+  <div class="footnav" id="footnav" hidden>
+    <div class="inner">
+      <button class="btn ghost sm" id="backBtn">رجوع</button>
+      <div class="sum" id="sumLine"></div>
+      <button class="btn gold" id="nextBtn" disabled>التالي ←</button>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/booking.js"></script>
+</body>
+</html>

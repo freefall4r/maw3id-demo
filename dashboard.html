@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة التحكم · صالون نور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  .dash { max-width: 1060px; margin:0 auto; padding: 0 22px 80px; position:relative; z-index:1; }
+
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:24px 0 18px; gap:16px; flex-wrap:wrap; }
+  .topbar .who { display:flex; align-items:center; gap:13px; }
+  .topbar .who .mark { width:48px;height:48px;border-radius:14px;font-size:24px; }
+  .topbar .who h1 { font-size:23px; color:var(--plum-ink); }
+  .topbar .who p { font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
+  .topbar .actions { display:flex; gap:10px; align-items:center; }
+  .topbar .home { font-size:13px; color:var(--ink-faint); font-weight:700; align-self:center; }
+  .resetBtn { font-size:12px; color:var(--ink-faint); font-weight:700; background:transparent; border:1px solid var(--line-soft); border-radius:999px; padding:7px 13px; cursor:pointer; transition:.14s; }
+  .resetBtn:hover { color:var(--plum); border-color:var(--gold-soft); background:var(--surface-2); }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:6px 0 22px; }
+  .stat { padding:18px 18px; border-radius:var(--r-lg); background:var(--surface); border:1px solid var(--line-soft); box-shadow:var(--sh-sm); }
+  .stat .k { font-size:12px; font-weight:700; color:var(--ink-soft); display:flex; align-items:center; gap:7px; }
+  .stat .v { font-family:var(--display); font-size:32px; font-weight:700; color:var(--plum-ink); margin-top:8px; line-height:1; }
+  .stat .v small { font-size:15px; color:var(--ink-faint); font-weight:500; }
+  .stat.accent { background:linear-gradient(155deg,var(--plum),var(--plum-ink)); border-color:transparent; }
+  .stat.accent .k { color:var(--gold-soft); }
+  .stat.accent .v { color:#fff; }
+  .stat.accent .v small { color:var(--gold-soft); }
+
+  /* tabs */
+  .tabs { display:inline-flex; gap:4px; background:var(--surface-2); padding:5px; border-radius:999px; border:1px solid var(--line-soft); margin-bottom:20px; }
+  .tab { padding:9px 20px; border-radius:999px; border:0; background:transparent; font-weight:700; font-size:14px; color:var(--ink-soft); cursor:pointer; transition:.16s; }
+  .tab.on { background:var(--surface); color:var(--plum); box-shadow:var(--sh-sm); }
+
+  /* day nav */
+  .daynav { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .daynav button { width:38px;height:38px;border-radius:11px;border:1.5px solid var(--line); background:var(--surface); font-size:17px; color:var(--ink); cursor:pointer; transition:.14s; }
+  .daynav button:hover { border-color:var(--gold-soft); }
+  .daynav .lbl { font-family:var(--display); font-size:19px; font-weight:700; color:var(--plum-ink); }
+  .daynav .today-pill { font-size:12px; padding:4px 10px; border-radius:999px; background:var(--gold-soft); color:#5e451c; font-weight:800; }
+
+  /* appointment row */
+  .appts { display:flex; flex-direction:column; gap:10px; }
+  .appt { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line-soft); box-shadow:var(--sh-sm); transition:.16s; }
+  .appt:hover { border-color:var(--gold-soft); }
+  .appt.past { opacity:.72; }
+  .appt .time { font-family:var(--display); font-weight:700; font-size:16px; color:var(--plum); min-width:66px; text-align:center; }
+  .appt .who2 { display:flex; align-items:center; gap:11px; flex:1; min-width:0; }
+  .appt .who2 .nm { font-weight:800; font-size:15px; }
+  .appt .who2 .mt { font-size:12.5px; color:var(--ink-soft); margin-top:1px; }
+  .appt .svc { font-size:13px; color:var(--ink-soft); white-space:nowrap; }
+  .appt .acts { display:flex; gap:7px; align-items:center; }
+  .iconbtn { width:36px;height:36px; border-radius:10px; display:grid;place-items:center; border:1.5px solid var(--line); background:var(--surface); cursor:pointer; color:var(--ink-soft); transition:.14s; }
+  .iconbtn:hover { border-color:var(--gold-soft); color:var(--ink); transform:translateY(-1px); }
+  .iconbtn.wa { color:#1FA855; border-color:#bfe6cd; }
+  .iconbtn.wa:hover { background:#1FA855; color:#fff; border-color:#1FA855; }
+  .iconbtn.done:hover { background:var(--sage); color:#fff; border-color:var(--sage); }
+  .iconbtn.no:hover { background:var(--danger); color:#fff; border-color:var(--danger); }
+
+  .empty { text-align:center; padding:50px 0; color:var(--ink-faint); }
+  .empty svg { opacity:.5; margin-bottom:10px; }
+
+  /* clients */
+  .clients { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .client { display:flex; align-items:center; gap:13px; padding:15px 16px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line-soft); box-shadow:var(--sh-sm); }
+  .client .nm { font-weight:800; font-size:15px; }
+  .client .mt { font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
+  .client .spacer { flex:1; }
+
+  /* week */
+  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+  .wday { background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--r); padding:12px 10px; min-height:120px; }
+  .wday .h { text-align:center; border-bottom:1px solid var(--line-soft); padding-bottom:8px; margin-bottom:8px; }
+  .wday .h .dn { font-size:12px; color:var(--ink-soft); font-weight:700; }
+  .wday .h .dd { font-family:var(--display); font-size:20px; font-weight:700; color:var(--plum-ink); }
+  .wday .h.today .dd { color:var(--gold); }
+  .wpill { font-size:11px; padding:5px 7px; border-radius:8px; background:var(--surface-2); margin-bottom:5px; }
+  .wpill b { color:var(--plum); }
+  .wcount { text-align:center; font-size:12px; color:var(--ink-faint); margin-top:4px; }
+
+  /* modal */
+  .overlay { position:fixed; inset:0; z-index:30; background:rgba(43,34,30,.42); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; padding:20px; }
+  .overlay.on { display:flex; animation:fadeUp .25s both; }
+  .modal { width:100%; max-width:440px; background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--sh-lg); padding:24px; max-height:90vh; overflow:auto; }
+  .modal h3 { font-size:21px; color:var(--plum-ink); margin-bottom:16px; }
+  .modal .field { margin-bottom:13px; }
+  .modal label { display:block; font-weight:700; font-size:13px; margin-bottom:6px; }
+  .modal input, .modal select { width:100%; padding:12px 13px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface); font-family:var(--body); font-size:14.5px; color:var(--ink); }
+  .modal input:focus, .modal select:focus { outline:none; border-color:var(--gold); }
+  .modal .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .modal .mfoot { display:flex; gap:10px; margin-top:18px; }
+
+  @media (max-width:780px){ .stats{ grid-template-columns:1fr 1fr; } .clients{ grid-template-columns:1fr; } .week{ grid-template-columns:1fr; } .appt .svc{ display:none; } }
+  @media (max-width:460px){
+    .dash{ padding:0 16px 70px; }
+    .topbar{ padding:18px 0 14px; }
+    .modal .two{ grid-template-columns:1fr; }
+    .iconbtn{ width:42px;height:42px; }
+    .appt{ gap:10px; padding:12px 13px; }
+    .appt .time{ min-width:56px; font-size:15px; }
+    .stat{ padding:15px 15px; }
+    .stat .v{ font-size:27px; }
+  }
+</style>
+</head>
+<body>
+  <div class="dash">
+    <div class="topbar">
+      <div class="who">
+        <span class="mark" id="mark">ن</span>
+        <div><h1 id="sName">صالون نور</h1><p id="sToday"></p></div>
+      </div>
+      <div class="actions">
+        <button class="btn gold sm" id="addBtn">+ موعد جديد</button>
+        <button class="resetBtn" id="resetBtn" title="إعادة الديمو لحالته النظيفة قبل عرضه على صالون جديد">↻ ديمو نظيف</button>
+        <a class="home" href="index.html">موعِد ↗</a>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="today">اليوم</button>
+      <button class="tab" data-t="week">الأسبوع</button>
+      <button class="tab" data-t="clients">العميلات</button>
+    </div>
+
+    <div id="view"></div>
+  </div>
+
+  <!-- add appointment modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h3>إضافة موعد</h3>
+      <div class="field"><label>اسم العميلة</label><input id="mName" placeholder="الاسم" /></div>
+      <div class="field"><label>رقم الواتساب</label><input id="mPhone" placeholder="07X XXX XXXX" dir="ltr" style="text-align:right" /></div>
+      <div class="field"><label>الخدمة</label><select id="mService"></select></div>
+      <div class="field"><label>الخبيرة</label><select id="mStaff"></select></div>
+      <div class="two">
+        <div class="field"><label>اليوم</label><input id="mDate" type="date" /></div>
+        <div class="field"><label>الوقت</label><select id="mTime"></select></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn ghost block" id="mCancel">إلغاء</button>
+        <button class="btn block" id="mSave">حفظ الموعد</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>
